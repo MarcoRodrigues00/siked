@@ -21,6 +21,10 @@ RUN npm run build && npm prune --omit=dev
 # ---- runtime ----
 FROM node:22-slim AS runtime
 ENV NODE_ENV=production
+# aplica correções de segurança do Debian que ainda não chegaram na imagem base
+RUN apt-get update \
+  && apt-get upgrade -y \
+  && rm -rf /var/lib/apt/lists/*
 WORKDIR /repo
 COPY --from=build /repo/shared/package.json ./shared/
 COPY --from=build /repo/shared/dist ./shared/dist
